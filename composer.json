@@ -1,0 +1,60 @@
+{
+    "name": "mage-os/module-profiler-admin-ui",
+    "description": "Admin viewer for the JSON profiler reports written by mage-os/module-profiler: a collapsible call tree, a sortable and filterable table, and a timeline of every call.",
+    "type": "magento2-module",
+    "license": [
+        "OSL-3.0",
+        "AFL-3.0"
+    ],
+    "authors": [
+        {
+            "name": "Raj KB",
+            "email": "magepsycho@gmail.com"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/mage-os-lab/module-profiler-admin-ui/issues",
+        "source": "https://github.com/mage-os-lab/module-profiler-admin-ui"
+    },
+    "repositories": {
+        "mage-os-mirror": {
+            "type": "composer",
+            "url": "https://mirror.mage-os.org/"
+        },
+        "mage-os": {
+            "type": "composer",
+            "url": "https://repo.mage-os.org/"
+        }
+    },
+    "require": {
+        "php": "^8.2",
+        "mage-os/module-profiler": "*",
+        "magento/framework": "^103.0 || ^104.0",
+        "magento/module-backend": "^102.0 || ^103.0"
+    },
+    "require-dev": {
+        "bitexpert/phpstan-magento": "^0.43",
+        "magento/magento-coding-standard": "*",
+        "phpstan/phpstan": "^2.0",
+        "phpunit/phpunit": "^10.5 || ^11.0 || ^12.0"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "MageOS\\ProfilerAdminUi\\": ""
+        },
+        "exclude-from-classmap": [
+            "registration.php",
+            "Test/"
+        ]
+    },
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true,
+            "magento/composer-dependency-version-audit-plugin": true,
+            "magento/composer-root-update-plugin": true
+        }
+    }
+}

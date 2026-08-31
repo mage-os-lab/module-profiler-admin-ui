@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Mage-OS. All rights reserved.
+ * See LICENSE.txt / LICENSE_AFL.txt for license details.
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="admin-1column" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="MageOS_ProfilerAdminUi::css/report.css"/>
+    </head>
+    <body>
+        <referenceContainer name="content">
+            <block class="MageOS\ProfilerAdminUi\Block\Adminhtml\Report"
+                   name="mageos_profiler_report"
+                   template="MageOS_ProfilerAdminUi::report.phtml"/>
+        </referenceContainer>
+    </body>
+</page>

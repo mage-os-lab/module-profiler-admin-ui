@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<ruleset name="MageOS_ProfilerAdminUi">
+    <description>Magento 2 coding standard, applied to this module's runtime code.</description>
+
+    <file>registration.php</file>
+    <file>Block</file>
+    <file>Controller</file>
+    <file>Model</file>
+    <file>view</file>
+
+    <arg name="extensions" value="php,phtml"/>
+    <arg value="sp"/>
+
+    <rule ref="Magento2"/>
+</ruleset>

@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Mage-OS. All rights reserved.
+ * See LICENSE.txt / LICENSE_AFL.txt for license details.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Module/etc/menu.xsd">
+    <menu>
+        <add id="MageOS_ProfilerAdminUi::viewer"
+             title="Profiler Reports"
+             translate="title"
+             module="MageOS_ProfilerAdminUi"
+             parent="Magento_Backend::system_tools"
+             action="mageos_profiler/report/index"
+             sortOrder="60"
+             resource="MageOS_ProfilerAdminUi::viewer"/>
+    </menu>
+</config>

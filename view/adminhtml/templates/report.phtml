@@ -1,0 +1,148 @@
+<?php
+/**
+ * Copyright © Mage-OS. All rights reserved.
+ * See LICENSE.txt / LICENSE_AFL.txt for license details.
+ */
+/**
+ *
+ * @var \MageOS\ProfilerAdminUi\Block\Adminhtml\Report $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$runs = $block->getRuns();
+?>
+<div class="mp-profiler" id="mp-profiler">
+    <?php if (!$runs) : ?>
+        <div class="message message-notice">
+            <div><?= $escaper->escapeHtml(__('No profiler reports yet.')) ?></div>
+            <div><?= $escaper->escapeHtml(__('Record one with MAGE_PROFILER=json - as an environment '
+                . 'variable on a CLI command, or as a cookie on a web, REST or GraphQL request. This '
+                . 'viewer reads JSON reports; the tabular output writes a plain-text log instead, so '
+                . 'add it only when you also want the table printed in your terminal '
+                . '(MAGE_PROFILER=tabular,json).')) ?></div>
+        </div>
+    <?php else : ?>
+        <div class="mp-profiler__toolbar">
+            <label class="mp-profiler__field mp-profiler__field--run">
+                <span><?= $escaper->escapeHtml(__('Run')) ?></span>
+                <select id="mp-profiler-run" class="admin__control-select"></select>
+            </label>
+
+            <label class="mp-profiler__field">
+                <span><?= $escaper->escapeHtml(__('Timer Id')) ?></span>
+                <input type="text" id="mp-profiler-filter" class="admin__control-text"
+                       placeholder="<?= $escaper->escapeHtmlAttr(__('e.g. SQL: or OBSERVER')) ?>"/>
+            </label>
+
+            <label class="mp-profiler__field">
+                <span><?= $escaper->escapeHtml(__('Min time (ms)')) ?>: <b id="mp-profiler-time-out">0</b></span>
+                <input type="range" id="mp-profiler-time" min="0" max="100" value="0" step="1"/>
+            </label>
+
+            <label class="mp-profiler__field">
+                <span><?= $escaper->escapeHtml(__('Min memory (KB)')) ?>: <b id="mp-profiler-mem-out">0</b></span>
+                <input type="range" id="mp-profiler-mem" min="0" max="100" value="0" step="1"/>
+            </label>
+
+            <div class="mp-profiler__field">
+                <span><?= $escaper->escapeHtml(__('View')) ?></span>
+                <div class="mp-profiler__modes">
+                    <label><input type="radio" name="mp-profiler-mode" value="tree" checked/>
+                        <?= $escaper->escapeHtml(__('Tree')) ?></label>
+                    <label id="mp-profiler-mode-timeline-label">
+                        <input type="radio" name="mp-profiler-mode" value="timeline" id="mp-profiler-mode-timeline"/>
+                        <?= $escaper->escapeHtml(__('Timeline')) ?></label>
+                </div>
+            </div>
+
+            <div class="mp-profiler__field">
+                <span><?= $escaper->escapeHtml(__('Matches')) ?></span>
+                <label class="mp-profiler__checkbox"
+                       title="<?= $escaper->escapeHtmlAttr(
+                           __('Keep every row visible and highlight the ones that match. Untick to show only the '
+                             . 'matches - their parents stay, dimmed, so the tree still makes sense.')
+                       ) ?>">
+                    <input type="checkbox" id="mp-profiler-show-all" checked/>
+                    <?= $escaper->escapeHtml(__('Show all rows')) ?>
+                </label>
+            </div>
+
+            <div class="mp-profiler__field mp-profiler__field--buttons">
+                <button type="button" id="mp-profiler-expand" class="action-secondary">
+                    <?= $escaper->escapeHtml(__('Expand all')) ?>
+                </button>
+                <button type="button" id="mp-profiler-collapse" class="action-secondary">
+                    <?= $escaper->escapeHtml(__('Collapse all')) ?>
+                </button>
+                <button type="button" id="mp-profiler-reset" class="action-secondary"
+                        title="<?= $escaper->escapeHtmlAttr(
+                            __('Back to how the run first loaded: no filters, no sort, tree expanded.')
+                        ) ?>">
+                    <?= $escaper->escapeHtml(__('Reset')) ?>
+                </button>
+            </div>
+
+            <form method="post" action="<?= $escaper->escapeUrl($block->getClearUrl()) ?>"
+                  class="mp-profiler__clear"
+                  onsubmit="return confirm('<?= $escaper->escapeJs(__('Delete all stored profiler reports?')) ?>');">
+                <?= $block->getBlockHtml('formkey') ?>
+                <button type="submit" class="action-secondary">
+                    <?= $escaper->escapeHtml(__('Clear all reports')) ?>
+                </button>
+            </form>
+        </div>
+
+        <div class="mp-profiler__meta" id="mp-profiler-meta"></div>
+
+        <!-- Sibling of the meta strip, not a child: renderMeta() assigns textContent and would wipe it. -->
+        <div class="mp-profiler__meta mp-profiler__count" id="mp-profiler-count"></div>
+
+        <table class="data-grid mp-profiler__table" id="mp-profiler-table">
+            <thead>
+                <tr>
+                    <th data-sort="name" class="mp-profiler__th"><?= $escaper->escapeHtml(__('Timer Id')) ?></th>
+                    <th data-sort="cnt" class="mp-profiler__th mp-profiler__th--num"><?= $escaper->escapeHtml(__('Cnt')) ?></th>
+                    <th data-sort="time_ms" class="mp-profiler__th mp-profiler__th--num"><?= $escaper->escapeHtml(__('Time (ms)')) ?></th>
+                    <th data-sort="self_ms" class="mp-profiler__th mp-profiler__th--num"><?= $escaper->escapeHtml(__('Self (ms)')) ?></th>
+                    <th data-sort="avg_ms" class="mp-profiler__th mp-profiler__th--num"><?= $escaper->escapeHtml(__('Avg (ms)')) ?></th>
+                    <th data-sort="emalloc_kb" class="mp-profiler__th mp-profiler__th--num"><?= $escaper->escapeHtml(__('Emalloc (KB)')) ?></th>
+                    <th data-sort="realmem_kb" class="mp-profiler__th mp-profiler__th--num"><?= $escaper->escapeHtml(__('RealMem (KB)')) ?></th>
+                    <th data-sort="pct" class="mp-profiler__th mp-profiler__th--num"><?= $escaper->escapeHtml(__('%')) ?></th>
+                </tr>
+            </thead>
+            <tbody id="mp-profiler-body"></tbody>
+        </table>
+
+        <div class="mp-profiler__timeline" id="mp-profiler-timeline" hidden>
+            <div class="mp-profiler__legend" id="mp-profiler-legend"></div>
+            <div class="mp-profiler__axis" id="mp-profiler-axis"></div>
+            <div class="mp-profiler__tl-rows" id="mp-profiler-tl-rows"></div>
+        </div>
+
+        <!-- Host for the SQL popup. Only ever filled for a run recorded with MAGE_PROFILER_SQL=query. -->
+        <div class="mp-profiler__sql" id="mp-profiler-sql" hidden></div>
+
+        <div class="mp-profiler__empty" id="mp-profiler-empty" hidden>
+            <?= $escaper->escapeHtml(__('No timers match the current filters.')) ?>
+        </div>
+
+        <?php
+        /*
+         * HTML entities are not decoded inside <script>, so escapeHtml() here would produce invalid
+         * JSON. The JSON_HEX_* flags are the correct guard: they encode <, >, &, ' and " as \uXXXX
+         * inside string values, which stays valid JSON and makes a </script> breakout impossible.
+         * Run labels come from REQUEST_URI, so this input is attacker-influenced.
+         */
+        $viewerConfig = json_encode(
+            $block->getViewerConfig(),
+            JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT
+        );
+        ?>
+        <script type="text/x-magento-init">
+            {
+                "#mp-profiler": {
+                    "MageOS_ProfilerAdminUi/js/report": <?= /* @noEscape */ $viewerConfig ?>
+                }
+            }
+        </script>
+    <?php endif; ?>
+</div>

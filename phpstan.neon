@@ -1,0 +1,20 @@
+#
+# Static analysis config for MageOS_ProfilerAdminUi.
+#
+# Standalone, from this package's root (this is what CI runs):
+#   composer update && vendor/bin/phpstan analyse
+#
+# bitexpert/phpstan-magento is what makes it viable without a Magento install: without it every
+# reference to an auto-generated *Factory is an unknown class.
+#
+includes:
+    - vendor/bitexpert/phpstan-magento/extension.neon
+
+parameters:
+    level: 8
+    paths:
+        - registration.php
+        - Block
+        - Controller
+        - Model
+    treatPhpDocTypesAsCertain: false

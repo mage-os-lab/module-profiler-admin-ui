@@ -1,0 +1,12 @@
+# Module code lives at the package root, so each entry is mapped individually - a single
+# whole-repo mapping would drag .git/, .github/, docs/ and the tooling configs into app/code.
+registration.php    app/code/MageOS/ProfilerAdminUi/registration.php
+composer.json       app/code/MageOS/ProfilerAdminUi/composer.json
+LICENSE.txt         app/code/MageOS/ProfilerAdminUi/LICENSE.txt
+LICENSE_AFL.txt     app/code/MageOS/ProfilerAdminUi/LICENSE_AFL.txt
+Block/              app/code/MageOS/ProfilerAdminUi/Block/
+Controller/         app/code/MageOS/ProfilerAdminUi/Controller/
+etc/                app/code/MageOS/ProfilerAdminUi/etc/
+Model/              app/code/MageOS/ProfilerAdminUi/Model/
+view/               app/code/MageOS/ProfilerAdminUi/view/
+Test/               app/code/MageOS/ProfilerAdminUi/Test/
