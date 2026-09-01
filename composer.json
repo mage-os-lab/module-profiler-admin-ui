@@ -34,7 +34,9 @@
     },
     "require-dev": {
         "bitexpert/phpstan-magento": "^0.43",
-        "magento/magento-coding-standard": "*",
+        "dealerdirect/phpcodesniffer-composer-installer": "*",
+        "mage-os/magento-coding-standard": "*",
+        "mage-os/php-compatibility-fork": "*",
         "phpstan/phpstan": "^2.0",
         "phpunit/phpunit": "^10.5 || ^11.0 || ^12.0"
     },

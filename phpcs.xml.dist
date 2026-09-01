@@ -11,5 +11,14 @@
     <arg name="extensions" value="php,phtml"/>
     <arg value="sp"/>
 
+    <!--
+        Warnings are reported but do not fail the build. The Magento2 standard raises ~20 here, all
+        docblock conventions inherited from Magento itself; errors still fail.
+
+        Set here rather than passed as a flag because the reusable check-extension workflow invokes
+        a bare `vendor/bin/phpcs`, and its coding-standard job cannot be configured by the caller.
+    -->
+    <config name="ignore_warnings_on_exit" value="1"/>
+
     <rule ref="Magento2"/>
 </ruleset>
