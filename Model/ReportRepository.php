@@ -8,7 +8,6 @@ declare(strict_types=1);
 namespace MageOS\ProfilerAdminUi\Model;
 
 use Magento\Framework\App\Filesystem\DirectoryList;
-use Magento\Framework\Exception\FileSystemException;
 use Magento\Framework\Filesystem;
 use Magento\Framework\Serialize\Serializer\Json as JsonSerializer;
 
@@ -65,7 +64,7 @@ class ReportRepository
             }
 
             $contents = $directory->readFile($path);
-        } catch (FileSystemException | \Throwable $e) {
+        } catch (\Throwable $e) {
             return [];
         }
 
