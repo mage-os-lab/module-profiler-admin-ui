@@ -204,6 +204,11 @@ The extension creates no tables of its own.
 
 There is **no store configuration**. The viewer has nothing to configure — what it shows is decided by what `MageOS_Profiler` recorded, and that module's own settings live at *Stores > Configuration > Advanced > Developer > Profiler Settings*.
 
+A run recorded with `MAGE_PROFILER_SEARCH=query` shows the request body behind an `OPENSEARCH:query` row, where a `SQL:` row shows its statement.
+
+`mageos_profiler/report/index?file=<report>` opens one run directly; the file name of a run is in the
+`X-Mage-Profiler-Report` response header of the request that recorded it.
+
 Access is controlled by role, not config: *System > Permissions > User Roles > Role Resources* → **Profiler Reports** (`MageOS_ProfilerAdminUi::viewer`).
 
 The `MageOS_Profiler` environment variables that change what the viewer sees:

@@ -657,9 +657,22 @@ define(['jquery'], function ($) {
          * @returns {HTMLElement}
          */
         function renderSql(sql) {
-            var pre = document.createElement('pre');
+            var pre = document.createElement('pre'),
+                body;
 
             pre.className = 'mp-profiler__sql-text';
+
+            /* A search request body is compact JSON, cut at the tail when long; the cut one stays as is. */
+            if (sql.charAt(0) === '{') {
+                try {
+                    body = JSON.stringify(JSON.parse(sql), null, 2);
+                } catch (e) {
+                    body = sql;
+                }
+                pre.textContent = body;
+
+                return pre;
+            }
 
             tokenizeSql(sql).forEach(function (token) {
                 var node = document.createElement('span');
@@ -918,18 +931,29 @@ define(['jquery'], function ($) {
          *
          * @returns {void}
          */
+        /**
+         * A search request body rides the span as `query` (MAGE_PROFILER_SEARCH=query); it is shown
+         * where a statement is.
+         *
+         * @param {Object} span
+         * @returns {Object}
+         */
+        function withStatement(span) {
+            return span.sql ? span : Object.assign({}, span, { sql: span.query });
+        }
+
         function indexSql() {
             sqlById = {};
 
             spans.forEach(function (span) {
-                if (!span.sql) {
+                if (!span.sql && !span.query) {
                     return;
                 }
 
                 if (!sqlById[span.id]) {
                     sqlById[span.id] = [];
                 }
-                sqlById[span.id].push(span);
+                sqlById[span.id].push(withStatement(span));
             });
         }
 
@@ -1133,10 +1157,10 @@ define(['jquery'], function ($) {
                     span.dur_ms.toFixed(3) + ' ms';
 
                 /* One bar is one call, so the popup shows that call rather than the timer's total. */
-                if (span.sql) {
+                if (span.sql || span.query) {
                     label.classList.add('mp-profiler__label--sql');
                     label.addEventListener('click', function () {
-                        openSql(span.id, [span]);
+                        openSql(span.id, [withStatement(span)]);
                     });
                 }
 
@@ -1822,7 +1846,10 @@ define(['jquery'], function ($) {
             }
         });
 
-        if (runs.length) {
+        if (config.file && runs.some(function (run) { return run.file === config.file; })) {
+            el.run.value = config.file;
+            el.run.dispatchEvent(new Event('change'));
+        } else if (runs.length) {
             load(runs[0].file);
         }
     };

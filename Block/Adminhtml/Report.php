@@ -55,6 +55,8 @@ class Report extends Template
         return [
             'dataUrl' => $this->getUrl('*/*/data'),
             'runs'    => $this->getRuns(),
+            /* A `file` request parameter opens that run, so a report can be linked to. */
+            'file'    => (string)$this->getRequest()->getParam('file', ''),
             'labels'  => [
                 'search'    => (string) __('Search runs…'),
                 'noMatches' => (string) __('No runs match.'),
